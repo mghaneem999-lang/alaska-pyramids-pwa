@@ -1,6 +1,38 @@
 const DB_KEY = "alaska-pyramids-db-v1";
+const AUTH_KEY = "alaska-pyramids-auth-v1";
 const money = n => Number(n || 0).toLocaleString("ar-EG") + " ج.م";
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+
+const loginScreen = document.getElementById("loginScreen");
+const loginForm = document.getElementById("loginForm");
+
+function showLogin() {
+  loginScreen.classList.remove("hidden");
+  document.getElementById("loginPassword").value = "";
+  document.getElementById("loginPassword").focus();
+}
+
+if (localStorage.getItem(AUTH_KEY) === "1") {
+  loginScreen.classList.add("hidden");
+}
+
+loginForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const user = document.getElementById("loginUser").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  if (user === "صلاح علي" && password === "123456") {
+    localStorage.setItem(AUTH_KEY, "1");
+    loginScreen.classList.add("hidden");
+    toast("تم تسجيل الدخول");
+  } else {
+    document.getElementById("loginError").textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem(AUTH_KEY);
+  showLogin();
+});
 
 const defaults = {
   rooms: [
