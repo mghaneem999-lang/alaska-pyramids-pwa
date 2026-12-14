@@ -1,0 +1,15 @@
+{
+  "name": "ألاسكا بيراميدز هوتيل",
+  "short_name": "ألاسكا هوتيل",
+  "description": "نظام إدارة فندق ألاسكا بيراميدز",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f7",
+  "theme_color": "#087c78",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

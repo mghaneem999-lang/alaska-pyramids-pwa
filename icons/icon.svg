@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#087c78"/>
+  <circle cx="256" cy="256" r="190" fill="#f9fbfa"/>
+  <path d="M256 98l74 155H182z" fill="#087c78"/>
+  <path d="M256 98l37 78H219z" fill="#d9b15c"/>
+  <rect x="224" y="253" width="64" height="125" rx="8" fill="#087c78"/>
+  <text x="256" y="430" text-anchor="middle" font-family="Arial" font-size="42" font-weight="700" fill="#087c78">ALASKA</text>
+</svg>

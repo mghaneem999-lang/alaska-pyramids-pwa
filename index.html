@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087c78">
+  <meta name="description" content="نظام إدارة فندق ألاسكا بيراميدز">
+  <title>ألاسكا بيراميدز هوتيل</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AP</div>
+      <div>
+        <strong>ألاسكا بيراميدز هوتيل</strong>
+        <span>نظام الإدارة والحسابات المتكامل</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-light" id="installBtn" hidden>تثبيت التطبيق</button>
+      <button class="sync-btn" id="syncBtn" title="مزامنة محلية"><span class="status-dot"></span><span id="syncText">متصل • مزامنة جاهزة</span></button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="الأقسام">
+      <button class="tab active" data-section="rooms">الغرف والحجوزات</button>
+      <button class="tab" data-section="roof">إيرادات الروف</button>
+      <button class="tab" data-section="safari">رحلات السفاري</button>
+      <button class="tab" data-section="payroll">الرواتب والموظفين</button>
+    </nav>
+
+    <section id="rooms" class="section active">
+      <div class="stats">
+        <article class="stat"><span>إجمالي الإيرادات المسجلة</span><strong id="totalRevenue">0 ج.م</strong><small id="revenueBreakdown">0 ج.م روف • 0 ج.م سفاري</small></article>
+        <article class="stat"><span>إشغال الغرف</span><strong id="occupancy">0 / 15 غرفة</strong><small id="availableCount">15 غرفة متاحة</small></article>
+        <article class="stat"><span>حالة المزامنة والملفات</span><strong>محفوظ بالجهاز</strong><small id="saveStatus">البيانات آمنة ومتاحة دون نت</small></article>
+        <article class="stat"><span>صافي الرواتب المستحق</span><strong id="payrollDue">0 ج.م</strong><small id="employeeCount">0 موظف مسجل</small></article>
+      </div>
+
+      <div class="section-head">
+        <div><h1>إدارة الغرف والحجوزات</h1><p>الغرف 1 إلى 15 • تسجيل الدخول والخروج والدفع والفواتير</p></div>
+        <button class="btn btn-primary" id="backupBtn">نسخة احتياطية JSON</button>
+      </div>
+
+      <div class="filters" id="roomFilters">
+        <button class="filter active" data-filter="all">الكل <b id="countAll">15</b></button>
+        <button class="filter" data-filter="available">متاحة <b id="countAvailable">0</b></button>
+        <button class="filter" data-filter="occupied">مشغولة <b id="countOccupied">0</b></button>
+        <button class="filter" data-filter="cleaning">تنظيف / صيانة <b id="countCleaning">0</b></button>
+      </div>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </section>
+
+    <section id="roof" class="section">
+      <div class="section-head"><div><h1>إيرادات الروف</h1><p>سجل المصروفات والمبيعات اليومية للروف</p></div><button class="btn btn-primary" id="addRoof">إضافة إيراد</button></div>
+      <div class="panel"><div id="roofList" class="entry-list"></div></div>
+    </section>
+
+    <section id="safari" class="section">
+      <div class="section-head"><div><h1>رحلات السفاري</h1><p>حجوزات الرحلات والإيرادات</p></div><button class="btn btn-primary" id="addSafari">إضافة رحلة</button></div>
+      <div class="panel"><div id="safariList" class="entry-list"></div></div>
+    </section>
+
+    <section id="payroll" class="section">
+      <div class="section-head"><div><h1>الرواتب والموظفين</h1><p>الموظفون والراتب المستحق</p></div><button class="btn btn-primary" id="addEmployee">إضافة موظف</button></div>
+      <div class="panel"><div id="employeeList" class="entry-list"></div></div>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <form method="dialog" id="modalForm">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button type="button" class="icon-btn" id="closeModal">×</button></div>
+      <div id="modalFields"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">إلغاء</button><button type="submit" class="btn btn-primary">حفظ</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
